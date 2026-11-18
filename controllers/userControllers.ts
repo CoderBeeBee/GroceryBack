@@ -73,7 +73,7 @@ const signIn = async (req: Request, res: Response) => {
 
 	await User.updateOne({ _id: user._id }, { $set: { lastLogin: new Date() } })
 
-	generateToken(res, user._id, user.role)
+	generateToken(res, user._id.toString(), user.role)
 
 	return res.status(200).json({
 		id: user._id,

@@ -14,11 +14,11 @@ const reviewSchema = new Schema(
 			ref: 'User',
             required:true
 		},
-        description:{
+        review:{
             type:String,
             required:true
         },
-        ratting:{
+        rating:{
             type:Number,
             required:true,
             min:1,
@@ -34,4 +34,6 @@ const reviewSchema = new Schema(
 	},
 )
 
-export default model('Review',reviewSchema)
+const Review = model('Review',reviewSchema)
+
+export default Review

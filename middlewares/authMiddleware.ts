@@ -6,6 +6,7 @@ import User from '../models/UserModel.ts'
 export const authenticate = async (req: Request, res: Response, next: NextFunction) => {
 	const token = req.cookies.jwt
 	const secret = process.env.JWT_SECRET as string
+	
 	if (!token) {
 		throw new CustomError({ message: 'Not authorized, no token', statusCode: 401 })
 	}

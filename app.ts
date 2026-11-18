@@ -8,8 +8,9 @@ import connectDB from './config/connectDB.ts'
 import disconnectDB from './config/disconnetDB.ts'
 import errorHandler from './middlewares/errorHandler.ts'
 import userRoutes from './routes/userRoutes.ts'
+import reviewsRoutes from './routes/reviewsRoutes.ts'
 import { type HydratedDocument } from 'mongoose'
-import {type UserType } from './models/UserModel.ts'
+import { type UserType } from './models/UserModel.ts'
 declare global {
 	namespace Express {
 		interface Request {
@@ -39,6 +40,7 @@ app.use(cookieParser())
 app.use(morgan('common'))
 
 app.use('/api/v1/users', userRoutes)
+app.use('/api/v1/reviews', reviewsRoutes)
 
 app.use(errorHandler)
 

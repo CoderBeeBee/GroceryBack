@@ -2,7 +2,7 @@ import { type Response } from 'express'
 import jwt from 'jsonwebtoken'
 import { CustomError } from './customError.ts'
 
-const generateToken = (res: Response, userId: Object, role:string) => {
+const generateToken = (res: Response, userId: string, role:string) => {
 	const secret = process.env.JWT_SECRET as string
 	const isProd = process.env.NODE_ENV === 'production'
 
