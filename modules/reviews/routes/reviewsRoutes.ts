@@ -1,9 +1,9 @@
 import { Router } from 'express'
 import { createReview, getReviews } from '../controllers/reviewsControllers.ts'
-import { authenticate } from '../middlewares/authMiddleware.ts'
-import validate from '../utils/validate.ts'
-import { reviewSchema } from '../types/createReviewSchema.ts'
-import { reviewsLimiter } from '../utils/limiter.ts'
+import { authenticate } from '../../../middlewares/authMiddleware.ts'
+import validate from '../../../utils/validate.ts'
+import { reviewSchema } from '../schemas/createReviewSchema.ts'
+import { reviewsLimiter } from '../../../utils/limiter.ts'
 
 const router = Router()
 
@@ -14,6 +14,6 @@ router.post(
 	validate(reviewSchema, 'body', 'validatedBody'),
 	createReview,
 )
-router.get('/get-reviews',getReviews)
+router.get('/get-reviews', getReviews)
 
 export default router

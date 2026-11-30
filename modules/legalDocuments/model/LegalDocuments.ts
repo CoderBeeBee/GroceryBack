@@ -1,5 +1,6 @@
 import { type InferSchemaType, Schema, model } from 'mongoose'
-import { countryCodes } from '../utils/countryCode.ts'
+import { countryCodes } from '../../../utils/countryCode.ts'
+
 
 
 const legalDocumentsSchema = new Schema(

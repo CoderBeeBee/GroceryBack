@@ -7,10 +7,12 @@ import cookieParser from 'cookie-parser'
 import connectDB from './config/connectDB.ts'
 import disconnectDB from './config/disconnetDB.ts'
 import errorHandler from './middlewares/errorHandler.ts'
-import userRoutes from './routes/userRoutes.ts'
-import reviewsRoutes from './routes/reviewsRoutes.ts'
+import userRoutes from './modules/users/routes/userRoutes.ts'
+import reviewsRoutes from './modules/reviews/routes/reviewsRoutes.ts'
+import subscriptionRoutes from './modules/subscriptions/routes/subscriptionRoutes.ts'
 import { type HydratedDocument } from 'mongoose'
-import { type UserType } from './models/UserModel.ts'
+import { type UserType } from './modules/users/model/UserModel.ts'
+import './jobs/newsletter.job.ts'
 declare global {
 	namespace Express {
 		interface Request {
@@ -41,6 +43,7 @@ app.use(morgan('common'))
 
 app.use('/api/v1/users', userRoutes)
 app.use('/api/v1/reviews', reviewsRoutes)
+app.use('/api/v1/subscription', subscriptionRoutes)
 
 app.use(errorHandler)
 

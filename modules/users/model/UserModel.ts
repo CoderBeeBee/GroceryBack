@@ -1,5 +1,5 @@
 import { type InferSchemaType, model, Schema } from 'mongoose'
-import { countryCodes } from '../utils/countryCode.ts'
+import { countryCodes } from '../../../utils/countryCode.ts'
 import { hash } from 'argon2'
 
 const addressSchema = new Schema(
@@ -78,6 +78,7 @@ const userSchema = new Schema(
 			trim: true,
 			minlength: 6,
 			maxlength: 254,
+			
 		},
 		password: {
 			type: String,

@@ -3,45 +3,57 @@ import rateLimit from 'express-rate-limit'
 const verifyLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	max: 5,
-	message: 'Too many verification attempts. Please try again later',
+	message: { message: 'Too many attempts' },
 })
-const registerLimiter = rateLimit({
-	windowMs: 5 * 60 * 1000,
+const registrationLimiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
 	max: 5,
-	message: 'registrationLimiter',
+	message: { message: 'Too many attempts' },
 })
 const signInLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	max: 5,
-	message: { error: 'Too many sign in attempts. Please try again later' },
+	message: { message: 'Too many attempts' },
 })
 const changePasswordLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	max: 5,
-	message: { error: 'Too many attempts. Please try again later' },
+	message: { message: 'Too many attempts' },
 })
 const contactFormLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	max: 10,
-	message: { error: 'Too many registration attempts. Please try again later' },
+	message: { message: 'Too many attempts' },
 })
 
-const subscriptionLimiter = rateLimit({
+const saveSubscriberLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
-	max: 5,
-	message: { error: 'Too many attempts. Please try again later' },
+	max: 3,
+	message: { message: 'Too many attempts' },
+})
+const verifySubscriptionLimiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	max: 3,
+	message: { message: 'Too many attempts', status:429 },
+})
+const resentSubscriptionLimiter = rateLimit({
+	windowMs: 15 * 60 * 1000,
+	max: 3,
+	message: { message: 'Too many attempts' },
 })
 const reviewsLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
 	max: 10,
-	message: { error: 'Too many attempts. Please try again later' },
+	message: { message: 'Too many attempts' },
 })
 export {
 	verifyLimiter,
 	signInLimiter,
-	registerLimiter,
+	registrationLimiter,
 	contactFormLimiter,
-	subscriptionLimiter,
+	saveSubscriberLimiter,
 	changePasswordLimiter,
 	reviewsLimiter,
+	verifySubscriptionLimiter,
+	resentSubscriptionLimiter,
 }

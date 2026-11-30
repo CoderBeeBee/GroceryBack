@@ -1,7 +1,8 @@
 import { type NextFunction, type Request, type Response } from 'express'
 import jwt from 'jsonwebtoken'
 import { CustomError } from '../utils/customError.ts'
-import User from '../models/UserModel.ts'
+import User from '../modules/users/model/UserModel.ts'
+
 
 export const authenticate = async (req: Request, res: Response, next: NextFunction) => {
 	const token = req.cookies.jwt

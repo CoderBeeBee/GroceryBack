@@ -13,7 +13,7 @@ const errorTemplate = (error: CustomError, res: Response) => {
 		...(isDev
 			? {
 					details: error,
-					stactTrace: error.stack,
+					stackTrace: error.stack,
 				}
 			: { errors: error.errors ?? null }),
 	})
@@ -43,6 +43,10 @@ const errorHandler = (error: unknown, req: Request, res: Response, next: NextFun
 		}
 
 		if (error.name === 'ValidationError') {
+			handleError = castErrorHandler(error)
+		}
+		if(error.name === 'BrevoError'){
+			
 			handleError = castErrorHandler(error)
 		}
 

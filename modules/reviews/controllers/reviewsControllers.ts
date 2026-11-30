@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import Review from '../models/ReviewModel.ts'
+import Review from '../model/ReviewModel.ts'
 
 const createReview = async (req: Request, res: Response) => {
 	const data = req.validatedBody
@@ -24,27 +24,27 @@ const getReviews = async (req: Request, res: Response) => {
 		{
 			$unwind: '$users',
 		},
-        {
-            $sort:{createdAt:1}
-        },
-        {
-            $limit:20
-        },
-        {
-            $project:{
-                _id:1,
-                author:{
-                    firstName:'$users.firstName',
-                    lastName:'$users.lastName',
-                    image:'$users.image.src'
-                },
-                review:1,
-                rating:1,
-                createdAt:1
-            }
-        }
+		{
+			$sort: { createdAt: 1 },
+		},
+		{
+			$limit: 20,
+		},
+		{
+			$project: {
+				_id: 1,
+				author: {
+					firstName: '$users.firstName',
+					lastName: '$users.lastName',
+					image: '$users.image.src',
+				},
+				review: 1,
+				rating: 1,
+				createdAt: 1,
+			},
+		},
 	])
-    
+
 	res.status(200).json(reviews)
 }
 

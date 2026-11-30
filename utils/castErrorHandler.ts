@@ -11,7 +11,7 @@ type ValidationError = Error & {
 }
 
 const castErrorHandler = (error: unknown): CustomError | undefined => {
-	const isDev = process.env.NODE_ENV !== 'development'
+	const isDev = process.env.NODE_ENV === 'development'
 
 	if (!(error instanceof Error)) return undefined
 
@@ -41,6 +41,9 @@ const castErrorHandler = (error: unknown): CustomError | undefined => {
 			Object.entries(validationError.errors).map(([path, detail]) => [path, detail.message]),
 		)),
 			(msg = `Invalid input data : ${Object.values(errors).join(', ')}`))
+	}else if (error.name === 'BrevoError'){
+		
+		msg = 'BrevoError'
 	}
 
 	return new CustomError({

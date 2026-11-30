@@ -1,14 +1,14 @@
 import { type Request, type Response } from 'express'
-import User from '../models/UserModel.ts'
-import { type createUserType } from '../types/createUserSchema.ts'
-import { CustomError } from '../utils/customError.ts'
-import cloudinary from '../config/cloudinaryConfig.ts'
+import User from '../model/UserModel.ts'
+import { type createUserType } from '../schemas/createUserSchema.ts'
+import { CustomError } from '../../../utils/customError.ts'
 import { Types } from 'mongoose'
-import LegalDocuments from '../models/LegalDocuments.ts'
-import cloudinaryInitials from '../utils/cloudinaryInitials.ts'
-import { type signInType } from '../types/signInSchema.ts'
+
+import cloudinaryInitials from '../../../utils/cloudinaryInitials.ts'
+import { type signInType } from '../schemas/signInSchema.ts'
 import { verify } from 'argon2'
-import { generateToken } from '../utils/generateToken.ts'
+import { generateToken } from '../../../utils/generateToken.ts'
+import LegalDocuments from '../../legalDocuments/model/LegalDocuments.ts'
 
 const createUser = async (req: Request, res: Response) => {
 	const { email, password, firstName, lastName } = req.validatedBody as unknown as createUserType
@@ -16,7 +16,7 @@ const createUser = async (req: Request, res: Response) => {
 	const existingUser = await User.findOne({ email })
 
 	if (existingUser) {
-		throw new CustomError({ message: 'userExist', statusCode: 400 })
+		throw new CustomError({ message: 'userExist', statusCode: 409 })
 	}
 
 	const imageUrl = await cloudinaryInitials(firstName, lastName)
