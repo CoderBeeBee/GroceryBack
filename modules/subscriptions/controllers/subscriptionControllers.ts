@@ -149,7 +149,7 @@ const resentVerificationEmail = async (req: Request, res: Response) => {
 
 const removeSubscriber = async (req: Request, res: Response) => {
 	const { email, token } = req.body
-	console.log(email);
+	
 	if (!token || typeof token !== 'string') {
 		throw new CustomError({
 			message: 'Invalid verification token',
