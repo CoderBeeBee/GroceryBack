@@ -157,9 +157,7 @@ const removeSubscriber = async (req: Request, res: Response) => {
 		})
 	}
 
-	const tokenHash = createHash('sha256').update(String(token)).digest('hex')
-
-	const subscriber = await Subscriptions.findOneAndDelete({ email, verificationToken: String(tokenHash) })
+	const subscriber = await Subscriptions.findOneAndDelete({ email, verificationToken: token })
 
 	if (!subscriber) throw new CustomError({ message: 'Subscriber do not exists', statusCode: 404 })
 

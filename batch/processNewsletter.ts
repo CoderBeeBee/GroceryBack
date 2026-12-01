@@ -4,7 +4,6 @@ import { sendEmail } from '../emails/emailService.ts'
 import DealsOfTheWeek from '../emails/templates/DealsOfTheWeek.tsx'
 import emailTheme from '../emails/data/emailTheme.ts'
 import Subscriptions from '../modules/subscriptions/model/SubscriptionsModel.ts'
-import { createHash } from 'crypto'
 const { branding } = emailTheme
 const BATCH_SIZE = 500
 const THROTTLE_MS = 100
