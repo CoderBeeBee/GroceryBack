@@ -42,7 +42,7 @@ const castErrorHandler = (error: unknown): CustomError | undefined => {
 		)),
 			(msg = `Invalid input data : ${Object.values(errors).join(', ')}`))
 	}else if (error.name === 'BrevoError'){
-		console.log(error);
+		
 		msg = 'BrevoError'
 	}
 

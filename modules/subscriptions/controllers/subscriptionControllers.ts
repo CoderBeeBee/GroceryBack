@@ -20,7 +20,7 @@ const saveSubscriber = async (req: Request, res: Response) => {
 
 	const verificationToken = randomBytes(32).toString('hex')
 	const tokenHash = createHash('sha256').update(verificationToken).digest('hex')
-	const verificationExpires = Date.now() + 1000 * 60 * 60 * 24
+	const verificationExpires = new Date(Date.now() + 24 * 60 * 60 * 1000)
 
 	try {
 		await Subscriptions.findOneAndUpdate(
@@ -149,17 +149,18 @@ const resentVerificationEmail = async (req: Request, res: Response) => {
 
 const removeSubscriber = async (req: Request, res: Response) => {
 	const { email, token } = req.body
-	
+
 	if (!token || typeof token !== 'string') {
 		throw new CustomError({
 			message: 'Invalid verification token',
 			statusCode: 400,
 		})
 	}
+
 	const tokenHash = createHash('sha256').update(String(token)).digest('hex')
 
-	const subscriber = await Subscriptions.findOneAndDelete({ email, verificationToken: tokenHash })
-	
+	const subscriber = await Subscriptions.findOneAndDelete({ email, verificationToken: String(tokenHash) })
+
 	if (!subscriber) throw new CustomError({ message: 'Subscriber do not exists', statusCode: 404 })
 
 	return res.status(200).json({

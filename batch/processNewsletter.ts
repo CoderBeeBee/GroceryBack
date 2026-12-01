@@ -32,16 +32,17 @@ const processNewsletter = async () => {
 
 	const sendPromises = subscribers.map(sub =>
 		limit(async () => {
-			const tokenHash = createHash('sha256').update(String(sub.verificationToken)).digest('hex')
+			const unsubscribeUrl = new URL('/subscription/unsubscribe', process.env.SITE_URL)
 
-			const unsubscribeUrl = `${process.env.SITE_URL}/subscription/unsubscribe?email=${sub.email}&token=${tokenHash}`
+			unsubscribeUrl.searchParams.set('email', sub.email)
+			unsubscribeUrl.searchParams.set('token', sub.verificationToken)
 
 			try {
 				await sendEmail({
 					sender: `${branding.emailNewsletter}`,
 					recipient: sub.email,
 					subject: `Weekly Newsletter`,
-					template: DealsOfTheWeek({ unsubscribeUrl }),
+					template: DealsOfTheWeek({ unsubscribeUrl: unsubscribeUrl.toString() }),
 				})
 
 				await sleep(THROTTLE_MS)
