@@ -11,11 +11,27 @@ const settingsSchema = new Schema(
 			default: '',
 		},
 		description: {
-			type: String,
-			trim: true,
+			en: {
+				type: String,
+				trim: true,
 
-			maxlength: 1000,
-			default: '',
+				maxlength: 1000,
+				default: '',
+			},
+			pl: {
+				type: String,
+				trim: true,
+
+				maxlength: 1000,
+				default: '',
+			},
+			de: {
+				type: String,
+				trim: true,
+
+				maxlength: 1000,
+				default: '',
+			},
 		},
 		logo: {
 			type: String,

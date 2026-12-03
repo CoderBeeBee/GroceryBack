@@ -10,6 +10,7 @@ import errorHandler from './middlewares/errorHandler.ts'
 import userRoutes from './modules/users/routes/userRoutes.ts'
 import reviewsRoutes from './modules/reviews/routes/reviewsRoutes.ts'
 import subscriptionRoutes from './modules/subscriptions/routes/subscriptionRoutes.ts'
+import settingsRoutes from './modules/settings/routes/settingsRoutes.ts'
 import { type HydratedDocument } from 'mongoose'
 import { type UserType } from './modules/users/model/UserModel.ts'
 import './jobs/newsletter.job.ts'
@@ -45,6 +46,7 @@ app.use(morgan('common'))
 app.use('/api/v1/users', userRoutes)
 app.use('/api/v1/reviews', reviewsRoutes)
 app.use('/api/v1/subscription', subscriptionRoutes)
+app.use('/api/v1/settings', settingsRoutes)
 
 app.use(errorHandler)
 

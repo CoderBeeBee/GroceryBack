@@ -9,6 +9,8 @@ import { type signInType } from '../schemas/signInSchema.ts'
 import { verify } from 'argon2'
 import { generateToken } from '../../../utils/generateToken.ts'
 import LegalDocuments from '../../legalDocuments/model/LegalDocuments.ts'
+import { sendEmail } from '../../../emails/emailService.ts'
+import { ConfirmSubscription } from '../../../emails/templates/ConfirmSubscription.tsx'
 
 const createUser = async (req: Request, res: Response) => {
 	const { email, password, firstName, lastName } = req.validatedBody as unknown as createUserType
@@ -53,6 +55,17 @@ const createUser = async (req: Request, res: Response) => {
 		},
 	})
 	await newUser.save()
+
+	try {
+		await sendEmail({
+			sender:'',
+			recipient:email,
+			subject:'Verify account',
+			template:ConfirmSubscription({url:''})
+		})
+	} catch (error) {
+		throw error
+	}
 
 	return res.status(201).json({ message: 'registrationComplete' })
 }

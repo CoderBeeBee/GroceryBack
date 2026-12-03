@@ -1,10 +1,10 @@
 import { Link, Section, Text } from '@react-email/components'
 import { EmailFooterProps } from '../types/baseEmail.types.ts'
-import { colors } from './BaseEmail.tsx'
+
 import { emailTheme } from '../data/emailTheme.ts'
 
 const EmailFooter = ({ footer }: { footer: EmailFooterProps }) => {
-	const { colors, typography, layout, branding } = emailTheme
+	const { colors, branding } = emailTheme
 
 	const currentYear = new Date().getFullYear()
 	return (

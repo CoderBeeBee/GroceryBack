@@ -16,7 +16,7 @@ const sendEmail = async ({ sender, recipient, replyTo, template, subject }: send
 		subject: `${subject} | ${branding.name}`,
 		htmlContent,
 	})
-	console.log('Email Response:', res)
+	
 	return res
 }
 
