@@ -1,13 +1,12 @@
 import { type NextFunction, type Request, type Response } from 'express'
 import jwt from 'jsonwebtoken'
 import { CustomError } from '../utils/customError.ts'
-import User from '../modules/users/model/UserModel.ts'
-
+import User from '../modules/users/model/User.model.ts'
 
 export const authenticate = async (req: Request, res: Response, next: NextFunction) => {
 	const token = req.cookies.jwt
 	const secret = process.env.JWT_SECRET as string
-	
+
 	if (!token) {
 		throw new CustomError({ message: 'Not authorized, no token', statusCode: 401 })
 	}

@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-
+import { SUPPORTED_LOCALES } from '../../../config/supportedLocales.ts'
 
 const { Schema, model } = mongoose
 
@@ -10,6 +10,14 @@ const subscriptionsSchema = new Schema(
 			required: true,
 			minlength: 6,
 			maxlength: 254,
+			lowercase: true,
+			trim: true,
+		},
+		locale: {
+			type: String,
+			required: true,
+			enum: SUPPORTED_LOCALES,
+			default: 'pl',
 			lowercase: true,
 			trim: true,
 		},
@@ -31,10 +39,10 @@ const subscriptionsSchema = new Schema(
 			type: Boolean,
 			default: false,
 		},
-		verificationToken: {
+		tokenHash: {
 			type: String,
 		},
-		verificationExpires: {
+		tokenExpiresAt : {
 			type: Date,
 		},
 	},

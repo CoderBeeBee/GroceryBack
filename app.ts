@@ -7,13 +7,15 @@ import cookieParser from 'cookie-parser'
 import connectDB from './config/connectDB.ts'
 import disconnectDB from './config/disconnetDB.ts'
 import errorHandler from './middlewares/errorHandler.ts'
-import userRoutes from './modules/users/routes/userRoutes.ts'
-import reviewsRoutes from './modules/reviews/routes/reviewsRoutes.ts'
-import subscriptionRoutes from './modules/subscriptions/routes/subscriptionRoutes.ts'
-import settingsRoutes from './modules/settings/routes/settingsRoutes.ts'
+import userRoutes from './modules/users/routes/user.routes.ts'
+import reviewsRoutes from './modules/reviews/routes/reviews.routes.ts'
+import subscriptionRoutes from './modules/subscriptions/routes/subscription.routes.ts'
+import settingsRoutes from './modules/settings/routes/setting.routes.ts'
 import { type HydratedDocument } from 'mongoose'
-import { type UserType } from './modules/users/model/UserModel.ts'
+import { type UserType } from './modules/users/model/User.model.ts'
 import './jobs/newsletter.job.ts'
+import { initSettingsService } from './modules/settings/services/init.service.ts'
+import { connectRedis } from './redis/createRedisClient.ts'
 declare global {
 	namespace Express {
 		interface Request {
@@ -27,7 +29,7 @@ declare global {
 
 dotenv.config()
 const app = express()
-app.set("trust proxy", 1);
+app.set('trust proxy', 1)
 const PORT = process.env.PORT || 9000
 
 app.use(express.json())
@@ -55,6 +57,8 @@ let server: any
 const startSever = async () => {
 	try {
 		await connectDB()
+		await connectRedis()
+		await initSettingsService()
 
 		server = app.listen(PORT, async () => {
 			console.log(`Server is running on PORT:${PORT}`)

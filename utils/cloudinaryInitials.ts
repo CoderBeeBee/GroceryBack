@@ -11,7 +11,7 @@ const cloudinaryInitials = async (firstName: string, lastName: string): Promise<
 				crop: 'fill',
 				radius: 'max',
 				effect: 'colorize:100',
-				color: '#27611e',
+				color: '#527a50',
 			},
 			{
 				overlay: {

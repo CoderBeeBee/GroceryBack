@@ -3,9 +3,11 @@ POST http://127.0.0.1:8000/api/v1/users/createUser
 Content-Type: application/json
 
 {
-    "email":"jumbo@gmail.com",
-    "password":"test3232",
-    "firstName":"Jumbo",
-    "lastName":"Zwierz"
+    "email":"coderBee@proton.me",
+    "password":"Test3232",
+    "firstName":"Coder",
+    "lastName":"Bee",
+    "consents":true
 
 }
+

@@ -1,8 +1,7 @@
 import pLimit from 'p-limit'
 
-import { sendEmail } from '../emails/emailService.ts'
-import DealsOfTheWeek from '../emails/templates/DealsOfTheWeek.tsx'
-import emailTheme from '../emails/data/emailTheme.ts'
+import { sendDynamicEmail } from '../modules/emails/services/sendDynamicEmail.service.ts'
+import emailTheme from '../modules/emails/data/emailTheme.ts'
 import Subscriptions from '../modules/subscriptions/model/SubscriptionsModel.ts'
 const { branding } = emailTheme
 const BATCH_SIZE = 500
@@ -34,14 +33,15 @@ const processNewsletter = async () => {
 			const unsubscribeUrl = new URL('/subscription/unsubscribe', process.env.SITE_URL)
 
 			unsubscribeUrl.searchParams.set('email', sub.email)
-			unsubscribeUrl.searchParams.set('token', sub.verificationToken)
+			unsubscribeUrl.searchParams.set('token', sub.tokenHash)
 
 			try {
-				await sendEmail({
+				await sendDynamicEmail({
 					sender: `${branding.emailNewsletter}`,
 					recipient: sub.email,
-					subject: `Weekly Newsletter`,
-					template: DealsOfTheWeek({ unsubscribeUrl: unsubscribeUrl.toString() }),
+					slug: 'week_deals',
+					url: unsubscribeUrl.toString(),
+					locale:sub.locale,
 				})
 
 				await sleep(THROTTLE_MS)

@@ -16,7 +16,6 @@ const validate =<T extends ZodType> (schema: T,query: RequestQuery,validated:Val
        
         throw new CustomError({message: 'Validation Error', statusCode:422, errors:fieldErrors})
     }
-
     req[validated] = result.data
     next()
 
