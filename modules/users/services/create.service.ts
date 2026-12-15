@@ -6,14 +6,13 @@ import { Types } from 'mongoose'
 import { createCryptoToken } from '../../../utils/createCryptoToken.ts'
 import { createUserType } from '../schemas/createUser.schema.ts'
 import { sendDynamicEmail } from '../../emails/services/sendDynamicEmail.service.ts'
-import { getSettingsService } from '../../settings/services/get.service.ts'
 import { saveOTP } from '../../../redis/saveOTP.ts'
 import { generateOTP } from '../../../redis/generateOTP.ts'
 
 
 
 export const createUserService = async ({ email, password, firstName, lastName,consents,locale }: createUserType) => {
-	const settings = await getSettingsService()
+	
 	const existingUser = await User.findOne({ email })
 
 	if (existingUser) {
@@ -65,7 +64,7 @@ export const createUserService = async ({ email, password, firstName, lastName,c
 		await saveOTP(email, rawCode)
 
 		await sendDynamicEmail({
-			sender:`${settings.contact.email}`,
+			sender:`no_reply`,
 			recipient:email,
 			slug:'confirm_registration',
 			rawCode,

@@ -1,30 +1,35 @@
 import mongoose, { InferSchemaType } from 'mongoose'
+import { SENDER_KEYS } from '../data/defaultEmailAddresses.ts'
 
 const { Schema, model } = mongoose
 
-const emailAdressessSchema = new Schema(
+const emailAddressesSchema = new Schema(
 	{
 		key: {
 			type: String,
+			required: true,
 			trim: true,
 			maxlength: 200,
-			default: '',
+			enum: [...SENDER_KEYS],
 		},
 		name: {
 			en: {
 				type: String,
+				required: true,
 				trim: true,
 				maxlength: 200,
 				default: '',
 			},
 			pl: {
 				type: String,
+				required: true,
 				trim: true,
 				maxlength: 200,
 				default: '',
 			},
 			de: {
 				type: String,
+				required: true,
 				trim: true,
 				maxlength: 200,
 				default: '',
@@ -32,6 +37,7 @@ const emailAdressessSchema = new Schema(
 		},
 		email: {
 			type: String,
+			required: true,
 			lowercase: true,
 			trim: true,
 
@@ -46,8 +52,8 @@ const emailAdressessSchema = new Schema(
 	},
 )
 
-export type EmailAdressessType = InferSchemaType<typeof emailAdressessSchema>
+export type EmailAddressesType = InferSchemaType<typeof emailAddressesSchema>
 
-const EmailAdressess = model('emailsettings', emailAdressessSchema)
+const EmailAddresses = model('Emailaddresses', emailAddressesSchema)
 
-export default EmailAdressess
+export default EmailAddresses

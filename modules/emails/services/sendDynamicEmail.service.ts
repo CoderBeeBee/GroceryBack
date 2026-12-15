@@ -1,4 +1,3 @@
-import { BrevoClient } from '@getbrevo/brevo'
 import { sendDynamicEmailType } from '../types/sendDynamicEmail.types.ts'
 import { render } from '@react-email/render'
 import { EMAIL_TEMPLATES_CONFIG } from '../../../config/emailTemplatesConfig/emailTemplates.ts'
@@ -8,26 +7,15 @@ import { EmailTemplatesContentTypes } from '../types/emailTemplatesContent.types
 import EmailTemplate from '../models/EmailTemplate.model.ts'
 import React from 'react'
 import { TEMPLATES_MAP } from '../data/templates_map.ts'
-import EmailAdressess from '../models/EmailAdressess.model.ts'
+import { getSenderAddressService } from './getSenderAddress.service.ts'
+import { getBrevoClient } from '../../../config/brevoConfig.ts'
 
 
 
-
-let brevoClient: BrevoClient | null = null
-const getBrevoClient = () => {
-	if (!brevoClient) {
-		const apiKey = process.env.BREVO_API_KEY
-		if (!apiKey) {
-			throw new Error('The BREVO_API_KEY environment variable is missing!')
-		}
-		brevoClient = new BrevoClient({ apiKey })
-	}
-	return brevoClient
-}
-
-const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale,rawCode }: sendDynamicEmailType) => {
+const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale, rawCode }: sendDynamicEmailType) => {
 	const settings = await getSettingsService()
-	const emailAdressees = await EmailAdressess.find({}) 
+	const senderAddress = await getSenderAddressService(sender)
+
 	// const templateDoc = await EmailTemplate.findOne({slug,locale})
 	const templateDoc = EMAIL_TEMPLATES_CONFIG[slug]
 	const footer = EMAIL_TEMPLATES_CONFIG['footer'].defaults[locale].content
@@ -37,9 +25,10 @@ const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale,
 	// const subject = templateDoc.subject
 	const variables = {
 		brandName: settings.name,
+		senderName:senderAddress.name[locale],
 		userEmail: recipient,
-		code:rawCode,
-		expireAt:'15min'
+		code: rawCode,
+		expireAt: '15min',
 	}
 
 	const renderedSubject = Mustache.render(subject, variables)
@@ -50,7 +39,6 @@ const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale,
 		renderedContent[key] = typeof value === 'string' ? Mustache.render(value, variables) : value
 	}
 
-	
 	const htmlContent = await render(
 		React.createElement(Template, {
 			url,
@@ -62,10 +50,10 @@ const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale,
 
 	const brevo = getBrevoClient()
 	const res = await brevo.transactionalEmails.sendTransacEmail({
-		sender: { email: `${sender}`, name: `${settings.name}` },
+		sender: { email: `${senderAddress.email}`, name: `${settings.name}` },
 		to: [{ email: recipient }],
 		...(replyTo && {
-			replyTo: { email: replyTo },
+			replyTo: { email: senderAddress.email },
 		}),
 		subject: `${renderedSubject}`,
 		htmlContent,
@@ -75,5 +63,3 @@ const sendDynamicEmail = async ({ sender, recipient, replyTo, slug, url, locale,
 }
 
 export { sendDynamicEmail }
-
-

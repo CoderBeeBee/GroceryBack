@@ -3,7 +3,6 @@ import pLimit from 'p-limit'
 import { sendDynamicEmail } from '../modules/emails/services/sendDynamicEmail.service.ts'
 import emailTheme from '../modules/emails/data/emailTheme.ts'
 import Subscriptions from '../modules/subscriptions/model/SubscriptionsModel.ts'
-const { branding } = emailTheme
 const BATCH_SIZE = 500
 const THROTTLE_MS = 100
 
@@ -37,7 +36,7 @@ const processNewsletter = async () => {
 
 			try {
 				await sendDynamicEmail({
-					sender: `${branding.emailNewsletter}`,
+					sender: `newsletter`,
 					recipient: sub.email,
 					slug: 'week_deals',
 					url: unsubscribeUrl.toString(),

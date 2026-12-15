@@ -12,6 +12,11 @@ export const week_deals = {
 			description: 'Nazwa marki (z motywu)',
 			example:"CoderBee",
 		},
+		{
+			key: 'senderName',
+			description: 'Sender name',
+			example:"Newsletter",
+		},
 		
 		
 	],
@@ -25,7 +30,7 @@ export const week_deals = {
 	// Domyślne treści, które trafią do MongoDB przy pierwszym starcie
 	defaults: {
 		en: {
-			subject: 'Sweet Deals of the Week  | {{brandName}}',
+			subject: 'Sweet Deals of the Week  | {{senderName}}',
 			content: {
 				previewText: 'Fresh weekly deals, handpicked just for you.',
 				title:'Sweet Deals of the Week | {{brandName}}',
@@ -35,7 +40,7 @@ export const week_deals = {
 			} 
 		},
 		pl: {
-			subject: 'Słodkie okazje tygodnia | {{brandName}}',
+			subject: 'Słodkie okazje tygodnia | {{senderName}}',
 			content: {
 				previewText: 'Najlepsze promocje i nowości wybrane specjalnie dla Ciebie.',
 				title: 'Słodkie okazje tygodnia | {{brandName}}',
@@ -45,7 +50,7 @@ export const week_deals = {
 			} 
 		},
 		de: {
-			subject: 'Tolle Angebote der Woche | {{brandName}}',
+			subject: 'Tolle Angebote der Woche | {{senderName}}',
 			content: {
 				previewText: 'Frische wöchentliche Angebote, speziell für Sie ausgewählt.',
 				title: 'Tolle Angebote der Woche | {{brandName}}',

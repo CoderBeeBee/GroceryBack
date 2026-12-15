@@ -16,6 +16,7 @@ import { type UserType } from './modules/users/model/User.model.ts'
 import './jobs/newsletter.job.ts'
 import { initSettingsService } from './modules/settings/services/init.service.ts'
 import { connectRedis } from './redis/createRedisClient.ts'
+import { initAddressess } from './modules/emails/controllers/emailAddressesControllers/initAddressess.controller.ts'
 declare global {
 	namespace Express {
 		interface Request {
@@ -59,6 +60,7 @@ const startSever = async () => {
 		await connectDB()
 		await connectRedis()
 		await initSettingsService()
+		await initAddressess()
 
 		server = app.listen(PORT, async () => {
 			console.log(`Server is running on PORT:${PORT}`)

@@ -1,8 +1,7 @@
-import { createHash, randomBytes } from 'crypto'
 import { CustomError } from '../../../utils/customError.ts'
 import Subscriptions from '../model/SubscriptionsModel.ts'
 import { sendDynamicEmail } from '../../emails/services/sendDynamicEmail.service.ts'
-import { getSettingsService } from '../../settings/services/get.service.ts'
+
 import { createEmailUrl } from '../../../utils/createEmailUrl.ts'
 import { createCryptoToken } from '../../../utils/createCryptoToken.ts'
 
@@ -24,7 +23,6 @@ export const resentVerificationService = async (email: string, token: string, lo
 	subscriber.tokenExpiresAt = tokenExpiresAt
 	await subscriber.save()
 
-	const settings = await getSettingsService()
 	const params = {
 		email: subscriber.email,
 		token: newToken,
@@ -32,7 +30,7 @@ export const resentVerificationService = async (email: string, token: string, lo
 	const url = await createEmailUrl({ slug: '/subscription/verify', params })
 	try {
 		await sendDynamicEmail({
-			sender: `${settings.contact.email}`,
+			sender: `no_reply`,
 			recipient: email,
 			slug: 'confirm_subscription',
 			url: url.toString(),
